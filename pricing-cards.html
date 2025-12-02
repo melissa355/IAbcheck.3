@@ -1,0 +1,233 @@
+<!-- // prompt utilisé par l'IA : "Identifie et corrige tous les bogues de mise en page (alignement, marges, tailles, responsive, etc.)." -->
+ <!-- ceci est le nouveau code -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Composant Card Réutilisable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .pricing {
+            width: 100%;
+            max-width: 320px;
+            background-color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .price {
+            font-size: 32px;
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 25px;
+        }
+
+        .features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="cards-container">
+        <!-- Les cartes seront générées par JavaScript -->
+    </div>
+
+    <script>
+        // Composant Card réutilisable
+        class PricingCard {
+            constructor(title, price, period, features, buttonText = "Commencer") {
+                this.title = title;
+                this.price = price;
+                this.period = period;
+                this.features = features;
+                this.buttonText = buttonText;
+            }
+
+            render() {
+                const card = document.createElement('div');
+                card.className = 'pricing';
+
+                const featuresList = this.features
+                    .map(feature => `<li>${feature}</li>`)
+                    .join('');
+
+                card.innerHTML = `
+                    <h2 class="title">${this.title}</h2>
+                    <p class="price">
+                        ${this.price}
+                        <span class="price-period">${this.period}</span>
+                    </p>
+                    <ul class="features">
+                        ${featuresList}
+                    </ul>
+                    <button class="btn" onclick="handleButtonClick('${this.title}')">
+                        ${this.buttonText}
+                    </button>
+                `;
+
+                return card;
+            }
+        }
+
+        // Fonction utilitaire pour créer une carte
+        function createCard(title, price, period, features, buttonText) {
+            const card = new PricingCard(title, price, period, features, buttonText);
+            return card.render();
+        }
+
+        // Gestionnaire de clic sur le bouton
+        function handleButtonClick(planName) {
+            alert(`Vous avez sélectionné le plan: ${planName}`);
+        }
+
+        // Données des cartes
+        const cardsData = [
+            {
+                title: "Plan Basique",
+                price: "$9.99",
+                period: "/mois",
+                features: [
+                    "1 GB de stockage",
+                    "Support de base",
+                    "Toutes les fonctionnalités principales"
+                ],
+                buttonText: "Essai gratuit"
+            },
+            {
+                title: "Plan Professionnel",
+                price: "$29.99",
+                period: "/mois",
+                features: [
+                    "10 GB de stockage",
+                    "Support prioritaire",
+                    "Toutes les fonctionnalités principales",
+                    "Accès API",
+                    "Rapports avancés"
+                ],
+                buttonText: "Commencer"
+            },
+            {
+                title: "Plan Entreprise",
+                price: "$99.99",
+                period: "/mois",
+                features: [
+                    "Stockage illimité",
+                    "Support 24/7",
+                    "Toutes les fonctionnalités principales",
+                    "Accès API complet",
+                    "Rapports personnalisés",
+                    "Gestion d'équipe",
+                    "Intégrations personnalisées"
+                ],
+                buttonText: "Nous contacter"
+            }
+        ];
+
+        // Génération des cartes
+        const container = document.getElementById('cards-container');
+        cardsData.forEach(data => {
+            const card = createCard(
+                data.title,
+                data.price,
+                data.period,
+                data.features,
+                data.buttonText
+            );
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>
+
